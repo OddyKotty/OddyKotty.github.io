@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Oddy Kotty | Low poly models for Unity</title>
+<meta name="description" content="Low poly farm models for Unity by Oddy Kotty. See Crops &amp; Growth Stages: 27 crops that grow, ripen and wither.">
+<meta property="og:title" content="Oddy Kotty | Low poly models for Unity">
+<meta property="og:image" content="img/share.jpg">
+</head>
+<body>
+<div class="dark">
+<header><div class="wrap"><a class="mark" href="index.html">Oddy Kotty</a><nav><a href="#pack">The pack</a><a href="contact.html">Contact</a></nav></div></header>
+<div class="wrap hero">
+  <div>
+    <h1>Low poly crops that grow</h1>
+    <p>I'm Oddy Kotty. I publish low poly models for Unity. The first pack is a farm: 27 crops, from sprout to harvest.</p>
+    <p>Pick a crop and move the slider. These are the models from the pack.</p>
+  </div>
+  <div class="bed">
+    <div class="view"><img id="plant" src="img/grow/tomato_stage_4.webp" width="640" height="640" alt="Tomato, stage 4 of 4"></div>
+    <div class="controls">
+      <div class="crops" role="group" aria-label="Crop">
+        <button type="button" aria-pressed="true">Tomato</button><button type="button" aria-pressed="false">Pumpkin</button><button type="button" aria-pressed="false">Corn</button><button type="button" aria-pressed="false">Sunflower</button><button type="button" aria-pressed="false">Watermelon</button><button type="button" aria-pressed="false">Carrot</button>
+      </div>
+      <div class="grow"><label for="stage"><span>Growth</span><output id="out" for="stage">Stage 4 of 4</output></label><input id="stage" type="range" min="1" max="4" step="1" value="4"></div>
+      <label class="dry"><input id="dry" type="checkbox"> Forget to water it</label>
+    </div>
+  </div>
+</div>
+</div>
+<main class="wrap">
+<section id="pack" class="intro">
+  <div>
+    <h2>Crops &amp; Growth Stages</h2>
+    <p>A model pack for farming games. Every crop has four growth stages, a harvested item, a second shape, withered versions and one color variety, such as yellow tomato or red cabbage.</p>
+    <p>A small C# script grows the plants, dries them out when nobody waters them and returns the harvest. Garden beds, crates and fences are included.</p>
+    <p>The pack is not on the Asset Store yet. It was made with the help of AI: the models and scripts were generated with Claude, in Blender and Unity.</p>
+  </div>
+  <dl>
+    <div><dt>Crops</dt><dd>27</dd></div>
+    <div><dt>Prefabs</dt><dd>386</dd></div>
+    <div><dt>Triangles per model</dt><dd>20 to 1,536</dd></div>
+    <div><dt>Shared material</dt><dd>1, with a 256 px palette</dd></div>
+    <div><dt>Render pipeline</dt><dd>URP</dd></div>
+    <div><dt>Unity</dt><dd>6000.5 or newer</dd></div>
+  </dl>
+</section>
+<section class="shots" aria-label="Screenshots">
+  <figure class="big"><img src="img/all-crops.webp" width="1500" height="1000" loading="lazy" alt="All 27 ripe crops in three rows on a dark grid"><figcaption>All 27 crops at their last stage.</figcaption></figure>
+  <figure class="half"><img src="img/variations.webp" width="1500" height="1000" loading="lazy" alt="Eight crops, each with a second shape and another color"><figcaption>Main model, second shape and color variety.</figcaption></figure>
+  <figure class="half"><img src="img/withered.webp" width="1500" height="1000" loading="lazy" alt="Six healthy crops next to their brown withered versions"><figcaption>Healthy plants next to withered ones.</figcaption></figure>
+  <figure><img src="img/beds.webp" width="1500" height="1000" loading="lazy" alt="Raised strawberry bed and rows of vegetables inside a fence"><figcaption>Demo farm with garden beds.</figcaption></figure>
+  <figure><img src="img/crates.webp" width="1500" height="1000" loading="lazy" alt="Wooden crates with tomatoes, carrots, corn, cabbage, eggplants and potatoes"><figcaption>Crates with the harvest.</figcaption></figure>
+  <figure><img src="img/props.webp" width="1500" height="1000" loading="lazy" alt="Fence parts, garden beds, crates and a wooden sign"><figcaption>All beds, crates and fence parts.</figcaption></figure>
+</section>
+</main>
+<div class="dark end"><div class="wrap"><div><h2>Questions about the pack?</h2><p>Write to me about bugs, missing crops or anything else.</p></div><a class="btn" href="contact.html">Contact</a></div></div>
+<footer><div class="wrap">Oddy Kotty, 2026. Not affiliated with Unity Technologies.</div></footer>
+<script>
+const plant=document.getElementById('plant'),stage=document.getElementById('stage'),dry=document.getElementById('dry'),out=document.getElementById('out'),buttons=[...document.querySelectorAll('.crops button')];
+let crop='Tomato';
+const file=(c,s,d)=>`img/grow/${c.toLowerCase()}_stage_${s}${d?'_withered':''}.webp`;
+function preload(){for(let s=1;s<5;s++){new Image().src=file(crop,s);if(s>1)new Image().src=file(crop,s,true)}}
+function show(){
+  const s=+stage.value;
+  dry.disabled=s===1; // the sprout has no withered model
+  const d=dry.checked&&s>1,text=`Stage ${s} of 4${d?', withered':''}`;
+  plant.src=file(crop,s,d);plant.alt=`${crop}, ${text.toLowerCase()}`;out.textContent=text;stage.setAttribute('aria-valuetext',text);
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{crop=b.textContent;buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));preload();show()}));
+stage.addEventListener('input',show);dry.addEventListener('change',show);
+show();addEventListener('load',preload);
+</script>
+</body>
+</html>
